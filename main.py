@@ -111,6 +111,9 @@ def main():
     elif conf.args.model == "resnet50":
         from models import ResNet
         model = ResNet.ResNet50
+    elif conf.args.model == "resnet50_dropout":
+        from models import ResNet
+        model = ResNet.ResNetDropout50
     elif conf.args.model == "resnet50_domainnet":
         from models import ResNet
         model = ResNet.ResNet50_DOMAINNET

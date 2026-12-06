@@ -455,7 +455,7 @@ CassavaOpt = {
     'classes': ['cbb', 'cbsd', 'cgm', 'cmd', 'healthy'],
     'num_class': 5,
     'severity': None,
-    'domains': ["leaf2020", "icassava2019"],
+    'domains': ["leaf2020", "icassava2019", "icassava2019_dedup"],
     'src_domains': ["leaf2020"],
     'tgt_domains': ["icassava2019"],
 }
