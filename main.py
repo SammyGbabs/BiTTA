@@ -113,7 +113,13 @@ def main():
         model = ResNet.ResNet50
     elif conf.args.model == "resnet50_dropout":
         from models import ResNet
-        model = ResNet.ResNetDropout50
+        import torchvision
+        def _make_resnet50_dropout(*args, **kwargs):
+            m = ResNet.ResNetDropout50(*args, **kwargs)
+            pretrained_sd = torchvision.models.resnet50(pretrained=True).state_dict()
+            m.load_state_dict(pretrained_sd, strict=False)
+            return m
+        model = _make_resnet50_dropout
     elif conf.args.model == "resnet50_domainnet":
         from models import ResNet
         model = ResNet.ResNet50_DOMAINNET
